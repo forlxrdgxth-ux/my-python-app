@@ -1,0 +1,14 @@
+version '3.8'
+
+services:
+ app:
+   biuld:
+       context: .
+        dockerfile: Dockerfile
+         ports:
+         - "3000:3000"
+         enviroment:
+          PORT: 3000
+         command: gunicorn --bind 0.0.0.0:3000
+src.app:app
+  restart: always
